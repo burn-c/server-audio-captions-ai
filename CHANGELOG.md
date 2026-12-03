@@ -7,6 +7,12 @@ e este projeto segue o [Versionamento Semântico](https://semver.org/lang/pt-BR/
 
 ## [Unreleased]
 
+### Corrigido
+
+- Áudio silencioso quando o Bark retornava amostras `float` com picos acima de
+  `1.0` (comum no preset `v2/pt_speaker_8`): todo `float` normalizado agora é
+  escalado para PCM 16-bit e limitado ao intervalo do `int16`.
+
 ## [0.1.0] - 2026-12-02
 
 Primeira versão funcional do servidor de narração do Caption AI.
