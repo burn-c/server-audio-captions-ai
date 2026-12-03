@@ -42,6 +42,18 @@ def test_to_pcm16_squeezes_and_clips() -> None:
     np.testing.assert_array_equal(samples, np.array([-32768, 0, 32767], dtype=np.int16))
 
 
+def test_to_pcm16_scales_floats_above_unit_range() -> None:
+    samples = to_pcm16(np.array([-1.25, 0.0, 1.25], dtype=np.float32))
+
+    np.testing.assert_array_equal(samples, np.array([-32768, 0, 32767], dtype=np.int16))
+
+
+def test_to_pcm16_keeps_float_samples_already_in_pcm_scale() -> None:
+    samples = to_pcm16(np.array([-16000.0, 0.0, 16000.0], dtype=np.float32))
+
+    np.testing.assert_array_equal(samples, np.array([-16000, 0, 16000], dtype=np.int16))
+
+
 def test_to_pcm16_keeps_int16_samples() -> None:
     audio = np.array([1, -1, 32000], dtype=np.int16)
 

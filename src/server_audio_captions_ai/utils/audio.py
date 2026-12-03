@@ -13,9 +13,10 @@ from scipy.io import wavfile
 def to_pcm16(audio: np.ndarray | Any) -> np.ndarray:
     """Convert arbitrary audio samples to 16-bit PCM.
 
-    Bark usually returns ``int16`` samples, but tests and alternative backends
-    may produce floats. Floats in the ``[-1, 1]`` range are scaled to the PCM
-    range; other floats are only clipped.
+    Bark usually returns float samples normalized around ``[-1, 1]`` but peaks
+    can exceed 1.0 (Portuguese presets often do). Floats below ``1000`` are
+    treated as normalized and scaled to the PCM range; larger floats are
+    assumed to already be in PCM scale. Both cases are clipped to ``int16``.
     """
     samples = np.asarray(audio).squeeze()
 
@@ -23,7 +24,7 @@ def to_pcm16(audio: np.ndarray | Any) -> np.ndarray:
         return samples
 
     if np.issubdtype(samples.dtype, np.floating):
-        if samples.size and float(np.max(np.abs(samples))) <= 1.0:
+        if samples.size and float(np.max(np.abs(samples))) < 1000.0:
             samples = samples * 32767.0
         samples = np.clip(samples, -32768, 32767)
 
