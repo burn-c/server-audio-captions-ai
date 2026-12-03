@@ -15,6 +15,9 @@ wheels/
 .coverage
 htmlcov/
 
+# macOS metadata
+.DS_Store
+
 # Local environment files
 .env
 .env.*
