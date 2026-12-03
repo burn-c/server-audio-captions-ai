@@ -7,6 +7,11 @@ e este projeto segue o [Versionamento Semântico](https://semver.org/lang/pt-BR/
 
 ## [Unreleased]
 
+### Alterado
+
+- Porta padrão passa de `5000` para `5001` (`CAPTIONS_PORT`, Dockerfile,
+  Compose e healthcheck), evitando conflito com o AirPlay do macOS.
+
 ### Corrigido
 
 - Áudio silencioso quando o Bark retornava amostras `float` com picos acima de

@@ -47,6 +47,18 @@ front-end (`POST /text_to_audio` → `[{ "url": "/audio/xyz.wav" }]`), e serve o
 arquivos WAV gerados. O modelo é carregado de forma **lazy** e mantido em cache
 durante a vida do processo.
 
+## 🧭 Portas do ecossistema
+
+Os três projetos usam portas fixas para não conflitarem entre si:
+
+| Projeto | Porta padrão |
+|---|---|
+| `front-captions-ai` | `5173` |
+| `server-captions-ai` (tradução) | `3001` |
+| `server-audio-captions-ai` (este) | `5001` |
+
+> A porta `5000` é evitada de propósito: no macOS ela é ocupada pelo **AirPlay Receiver**.
+
 ## 🔥 Funcionalidades
 
 - 🎙️ **Text-to-speech local** - Narração com Bark (`suno/bark-small`), sem depender de APIs externas
@@ -131,7 +143,7 @@ cp .env.example .env
 uv run server-audio-captions-ai
 ```
 
-5. O serviço estará disponível em [http://localhost:5000](http://localhost:5000).
+5. O serviço estará disponível em [http://localhost:5001](http://localhost:5001).
 
 > Na primeira chamada a `POST /text_to_audio`, o Bark baixa os pesos do Hugging
 > Face e carrega o modelo — isso pode levar alguns minutos. As chamadas seguintes
@@ -140,7 +152,7 @@ uv run server-audio-captions-ai
 ### Exemplo rápido
 
 ```bash
-curl -X POST http://127.0.0.1:5000/text_to_audio \
+curl -X POST http://127.0.0.1:5001/text_to_audio \
   -H "Content-Type: application/json" \
   -d '{"text":"um gato sentado em um sofá"}'
 ```
@@ -150,7 +162,7 @@ curl -X POST http://127.0.0.1:5000/text_to_audio \
 ```
 
 ```bash
-curl -o narracao.wav http://127.0.0.1:5000/audio/6f1c0b7e-4b8c-4c47-9f1d-2f9c0e2f5f4a.wav
+curl -o narracao.wav http://127.0.0.1:5001/audio/6f1c0b7e-4b8c-4c47-9f1d-2f9c0e2f5f4a.wav
 ```
 
 ## ⚙️ Variáveis de ambiente
@@ -160,7 +172,7 @@ Todas as variáveis são opcionais e usam o prefixo `CAPTIONS_`.
 | Variável | Padrão | Descrição |
 |---|---|---|
 | `CAPTIONS_HOST` | `0.0.0.0` | Interface em que o servidor escuta |
-| `CAPTIONS_PORT` | `5000` | Porta HTTP |
+| `CAPTIONS_PORT` | `5001` | Porta HTTP |
 | `CAPTIONS_DEBUG` | `false` | Ativa o modo debug do Flask |
 | `CAPTIONS_MODEL_NAME` | `suno/bark-small` | Modelo Bark no Hugging Face |
 | `CAPTIONS_VOICE_PRESET` | `v2/pt_speaker_8` | Preset de voz do Bark |
@@ -225,8 +237,8 @@ Content-Type: application/json
 No front-end do Caption AI, aponte as variáveis para este servidor:
 
 ```dotenv
-VITE_TTS_URL=http://127.0.0.1:5000/text_to_audio
-VITE_AUDIO_BASE_URL=http://localhost:5000
+VITE_TTS_URL=http://127.0.0.1:5001/text_to_audio
+VITE_AUDIO_BASE_URL=http://localhost:5001
 ```
 
 O front envia `{ "text": "..." }` e monta a URL final do áudio concatenando
@@ -286,7 +298,7 @@ O front envia `{ "text": "..." }` e monta a URL final do áudio concatenando
 | `uv run pytest --cov` | Executa os testes com cobertura |
 | `uv run ruff check .` | Roda o lint |
 | `uv run ruff format .` | Formata o código |
-| `docker compose up --build` | Sobe o serviço via Docker na porta 5000 |
+| `docker compose up --build` | Sobe o serviço via Docker na porta 5001 |
 
 ## 🐳 Docker
 
