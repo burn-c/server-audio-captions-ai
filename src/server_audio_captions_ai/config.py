@@ -56,7 +56,7 @@ class Settings:
     """Immutable configuration for the audio captions server."""
 
     host: str = "0.0.0.0"
-    port: int = 5000
+    port: int = 5001
     debug: bool = False
     model_name: str = "suno/bark-small"
     voice_preset: str = "v2/pt_speaker_8"

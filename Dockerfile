@@ -10,7 +10,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     UV_COMPILE_BYTECODE=1 \
     UV_LINK_MODE=copy \
     CAPTIONS_HOST=0.0.0.0 \
-    CAPTIONS_PORT=5000 \
+    CAPTIONS_PORT=5001 \
     CAPTIONS_AUDIO_DIR=/app/audio
 
 # PyTorch CPU wheels link against libgomp.
@@ -29,6 +29,6 @@ RUN uv sync --frozen --no-dev
 
 RUN mkdir -p /app/audio
 
-EXPOSE 5000
+EXPOSE 5001
 
 CMD ["uv", "run", "--frozen", "--no-dev", "server-audio-captions-ai"]

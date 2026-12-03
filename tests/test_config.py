@@ -11,7 +11,7 @@ def test_defaults() -> None:
     settings = Settings.from_env({})
 
     assert settings.host == "0.0.0.0"
-    assert settings.port == 5000
+    assert settings.port == 5001
     assert settings.debug is False
     assert settings.model_name == "suno/bark-small"
     assert settings.voice_preset == "v2/pt_speaker_8"
@@ -69,5 +69,5 @@ def test_rejects_invalid_integer() -> None:
 def test_blank_values_fall_back_to_defaults() -> None:
     settings = Settings.from_env({"CAPTIONS_PORT": "  ", "CAPTIONS_CORS_ORIGINS": " , "})
 
-    assert settings.port == 5000
+    assert settings.port == 5001
     assert settings.cors_origins == ("*",)
