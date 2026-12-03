@@ -7,6 +7,10 @@ e este projeto segue o [Versionamento Semântico](https://semver.org/lang/pt-BR/
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-02
+
+Primeira versão funcional do servidor de narração do Caption AI.
+
 ### Adicionado
 
 - API HTTP com Flask para converter texto em áudio e servir os arquivos WAV
